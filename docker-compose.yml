@@ -1,0 +1,16 @@
+services:
+  shairplay_marshallstanmore2:
+    image: shairplay-marshallstanmore2:latest
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      SHAIRPLAY_VOLUME_TOPIC: "marshall/volume"
+      MQTT_RETAIN: "1"
+  marshallstanmore2:
+    image: marshallstanmore2:latest
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - /var/run/dbus/system_bus_socket:/var/run/dbus/system_bus_socket
+    environment:
+      BLE_ADDRESS: 54:b7:e5:a2:ca:41

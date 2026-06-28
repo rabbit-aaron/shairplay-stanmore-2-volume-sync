@@ -1,0 +1,10 @@
+[project]
+name = "shairplay-marshallstanmore2"
+version = "0.1.0"
+description = "Forward shairplay volume commands to marshallstanmore2.mqtt"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "aiomqtt>=2.3.2",
+    "ragdoll>=0.4.0",
+]
